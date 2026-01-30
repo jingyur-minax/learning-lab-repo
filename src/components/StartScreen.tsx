@@ -4,26 +4,63 @@ interface StartScreenProps {
 
 export function StartScreen({ onStart }: StartScreenProps) {
   return (
-    <div className="flex flex-col items-center justify-center min-h-full p-6 bg-gray-50">
-      <div className="text-center max-w-sm">
-        <h1 className="text-4xl font-bold text-gray-900 mb-2">Soc Ops</h1>
-        <p className="text-lg text-gray-600 mb-8">Social Bingo</p>
-        
-        <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200 mb-8">
-          <h2 className="font-semibold text-gray-800 mb-3">How to play</h2>
-          <ul className="text-left text-gray-600 text-sm space-y-2">
-            <li>• Find people who match the questions</li>
-            <li>• Tap a square when you find a match</li>
-            <li>• Get 5 in a row to win!</li>
-          </ul>
+    <div className="flex items-center justify-center min-h-full p-8 bg-[#5C94FC]">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl w-full">
+        {/* Left side: Text and CTA */}
+        <div className="flex flex-col justify-center space-y-6">
+          {/* Title */}
+          <div className="space-y-2">
+            <h1 className="text-6xl font-black text-white nes-text">SOC OPS</h1>
+            <p className="text-2xl font-bold text-[#FBD000]">SOCIAL BINGO</p>
+          </div>
+
+          {/* Steps list */}
+          <div className="bg-white border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+            <h2 className="text-xl font-black text-black mb-4 uppercase">How to Play:</h2>
+            <ul className="space-y-3 text-left">
+              <li className="flex items-start gap-2">
+                <span className="font-black text-[#FC4444] text-xl shrink-0">1.</span>
+                <span className="font-bold text-black">Find people who match the prompts</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="font-black text-[#FC4444] text-xl shrink-0">2.</span>
+                <span className="font-bold text-black">Tap a square when you find a match</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="font-black text-[#FC4444] text-xl shrink-0">3.</span>
+                <span className="font-bold text-black">Get 5 in a row to win BINGO!</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* CTA Button */}
+          <button
+            onClick={onStart}
+            className="bg-[#FBD000] border-4 border-black text-black font-black text-2xl py-4 px-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-[3px] active:translate-y-[3px] uppercase transition-all"
+          >
+            ▶ START GAME
+          </button>
         </div>
 
-        <button
-          onClick={onStart}
-          className="w-full bg-accent text-white font-semibold py-4 px-8 rounded-lg text-lg active:bg-accent-light transition-colors"
-        >
-          Start Game
-        </button>
+        {/* Right side: Mini 5x5 grid preview */}
+        <div className="flex items-center justify-center">
+          <div className="bg-white border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+            <div className="grid grid-cols-5 gap-1.5 w-full max-w-sm aspect-square">
+              {Array.from({ length: 25 }).map((_, i) => (
+                <div
+                  key={i}
+                  className={`
+                    border-4 border-black flex items-center justify-center font-black text-xs
+                    ${i === 12 ? 'bg-[#FC4444] text-white' : i % 3 === 0 ? 'bg-[#00D880]' : 'bg-white'}
+                  `}
+                >
+                  {i === 12 ? '★' : ''}
+                </div>
+              ))}
+            </div>
+            <p className="text-center mt-4 font-black text-black text-sm uppercase">5×5 Board Preview</p>
+          </div>
+        </div>
       </div>
     </div>
   );
