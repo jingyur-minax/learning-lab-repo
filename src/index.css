@@ -43,7 +43,7 @@ body {
   background: linear-gradient(
     to bottom,
     #000000 0%,
-    #001a00 50%,
+    var(--color-crt-dark) 50%,
     #000000 100%
   );
   position: relative;
@@ -99,12 +99,28 @@ body {
   letter-spacing: 0.1em;
 }
 
+.no-transition {
+  transition: none;
+}
+
 .blink-stepped {
   animation: blink-stepped 1.2s steps(2, start) infinite;
 }
 
 .flicker-stepped {
   animation: flicker-stepped 4s steps(1, start) infinite;
+}
+
+/* Respect user's motion preferences for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .blink-stepped,
+  .flicker-stepped {
+    animation: none;
+  }
+  
+  .crt-screen::after {
+    animation: none;
+  }
 }
 
 .glow-green {
