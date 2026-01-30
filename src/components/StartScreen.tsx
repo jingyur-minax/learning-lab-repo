@@ -36,6 +36,7 @@ export function StartScreen({ onStart }: StartScreenProps) {
           {/* CTA Button */}
           <button
             onClick={onStart}
+            aria-label="Start Game"
             className="bg-[#FBD000] border-4 border-black text-black font-black text-2xl py-4 px-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-[3px] active:translate-y-[3px] uppercase transition-all"
           >
             ▶ START GAME
@@ -45,18 +46,30 @@ export function StartScreen({ onStart }: StartScreenProps) {
         {/* Right side: Mini 5x5 grid preview */}
         <div className="flex items-center justify-center">
           <div className="bg-white border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-            <div className="grid grid-cols-5 gap-1.5 w-full max-w-sm aspect-square">
-              {Array.from({ length: 25 }).map((_, i) => (
-                <div
-                  key={i}
-                  className={`
-                    border-4 border-black flex items-center justify-center font-black text-xs
-                    ${i === 12 ? 'bg-[#FC4444] text-white' : i % 3 === 0 ? 'bg-[#00D880]' : 'bg-white'}
-                  `}
-                >
-                  {i === 12 ? '★' : ''}
-                </div>
-              ))}
+            <div 
+              className="grid grid-cols-5 gap-1.5 w-full max-w-sm aspect-square"
+              role="presentation"
+              aria-label="Example bingo board layout"
+            >
+              {Array.from({ length: 25 }).map((_, i) => {
+                // Define specific marked squares for preview: corners and center
+                const markedSquares = [0, 4, 12, 20, 24];
+                const isMarked = markedSquares.includes(i);
+                const isFreeSpace = i === 12;
+                
+                return (
+                  <div
+                    key={i}
+                    aria-hidden="true"
+                    className={`
+                      border-4 border-black flex items-center justify-center font-black text-xs
+                      ${isFreeSpace ? 'bg-[#FC4444] text-white' : isMarked ? 'bg-[#00D880]' : 'bg-white'}
+                    `}
+                  >
+                    {isFreeSpace ? '★' : ''}
+                  </div>
+                );
+              })}
             </div>
             <p className="text-center mt-4 font-black text-black text-sm uppercase">5×5 Board Preview</p>
           </div>
